@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlist | VibeStream</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/miEstilo.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar navbar-expand-md navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <svg viewBox="0 0 63 40" width="36" aria-hidden="true" fill="#1db954">
+                <rect x="0" y="14.0" width="4" height="12" rx="2"/>
+                <rect x="7" y="8.0" width="4" height="24" rx="2"/>
+                <rect x="14" y="3.0" width="4" height="34" rx="2"/>
+                <rect x="21" y="10.0" width="4" height="20" rx="2"/>
+                <rect x="28" y="0.0" width="4" height="40" rx="2"/>
+                <rect x="35" y="7.0" width="4" height="26" rx="2"/>
+                <rect x="42" y="12.0" width="4" height="16" rx="2"/>
+                <rect x="49" y="5.0" width="4" height="30" rx="2"/>
+                <rect x="56" y="15.0" width="4" height="10" rx="2"/>
+            </svg>
+            <span>VibeStream</span>
+        </a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="explorador.html">Explorador</a></li>
+                <li class="nav-item"><a class="nav-link active" href="playlist.html">Playlist</a></li>
+            </ul>
+            <a href="dashboard.html#perfil" class="d-flex align-items-center gap-2 text-white text-decoration-none">
+                <span class="perfil">Lupis</span>
+                <div class="slot circle sm avatar" data-label="la foto de perfil">
+                <img src="img/fotoPerfil.jpg" alt="Foto de perfil" onerror="this.remove()">
+                </div>
+            </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main class="container py-4">
+    <section>
+        <h1 class="h3 fw-bold mb-3">Mi Playlist VibeStream</h1>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                <th></th>
+                <th>#</th>
+                <th>Título</th>
+                <th>Álbum</th>
+                <th>Duración</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                <td><input class="form-check-input" type="checkbox" checked aria-label="Seleccionar"></td>
+                <td>1</td>
+                <td>La Durango</td>
+                <td class="text-secondary">Mala Fama, Buena Vidha</td>
+                <td class="text-secondary">4:11</td>
+                </tr>
+                <tr>
+                <td><input class="form-check-input" type="checkbox" checked aria-label="Seleccionar"></td>
+                <td>2</td>
+                <td>Y Te Vi Con Él</td>
+                <td class="text-secondary">Julián Mercado</td>
+                <td class="text-secondary">3:44</td>
+                </tr>
+                <tr>
+                <td><input class="form-check-input" type="checkbox" checked aria-label="Seleccionar"></td>
+                <td>3</td>
+                <td>Vas A Llorar Por Mí</td>
+                <td class="text-secondary">Vas A Llorar Por Mí</td>
+                <td class="text-secondary">3:31</td>
+                </tr>
+            </tbody>
+            </table>
+        </div>
+        <button class="btn btn-spotify mt-2" data-bs-toggle="modal" data-bs-target="#exito">Exportar a Spotify</button>
+    </section>
+    <section class="my-5">
+      <h2 class="h5 fw-bold mb-3">Ideas para tu próxima playlist</h2>
+      <div id="car" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="slide">
+                <div class="row align-items-center g-3">
+                    <div class="col-12 col-md-4">
+                    <div class="slot r169 rd" data-label="el banner 1">
+                        <img src="img/banner1.jpg" alt="el banner 1" onerror="this.remove()">
+                    </div>
+                    </div>
+                    <div class="col-12 col-md-8">
+                    <h3 class="h5 fw-bold">Para estudiar</h3>
+                    <p class="mb-0 text-secondary">Aquí irá una plantilla de música tranquila.</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="slide">
+                <div class="row align-items-center g-3">
+                    <div class="col-12 col-md-4">
+                    <div class="slot r169 rd" data-label="el banner 2">
+                        <img src="img/banner2.jpg" alt="el banner 2" onerror="this.remove()">
+                    </div>
+                    </div>
+                    <div class="col-12 col-md-8">
+                    <h3 class="h5 fw-bold">Para entrenar</h3>
+                    <p class="mb-0 text-secondary">Aquí irá una plantilla con mucha energía.</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="slide">
+                <div class="row align-items-center g-3">
+                    <div class="col-12 col-md-4">
+                    <div class="slot r169 rd" data-label="el banner 3">
+                        <img src="img/banner3.jpg" alt="el banner 3" onerror="this.remove()">
+                    </div>
+                    </div>
+                    <div class="col-12 col-md-8">
+                    <h3 class="h5 fw-bold">Para el camino</h3>
+                    <p class="mb-0 text-secondary">Aquí irá una plantilla para viajar.</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" data-bs-target="#car" data-bs-slide="prev" aria-label="Anterior">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" data-bs-target="#car" data-bs-slide="next" aria-label="Siguiente">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </section>
+    <section class="my-4">
+      <h2 class="h5 fw-bold mb-3">Agrega más canciones</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-8">
+          <input class="form-control rounded-pill" type="search" placeholder="Busca una canción" aria-label="Buscar canción">
+        </div>
+        <div class="col-12 col-md-4 d-grid">
+          <button class="btn btn-outline-light">Agregar a la lista</button>
+        </div>
+      </div>
+    </section>
+    <div class="modal fade" id="exito" tabindex="-1" aria-labelledby="exT">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center p-3">
+          <div class="modal-body">
+            <div class="check mb-3">✓</div>
+            <h2 class="h5 fw-bold" id="exT">¡Lista creada con éxito en tu cuenta de Spotify!</h2>
+            <a class="btn btn-spotify my-3" href="https://open.spotify.com" target="_blank" rel="noopener">Abrir en Spotify</a>
+            <p class="small text-secondary mb-0">Link público de la playlist: vibestream.app/lista/ejemplo</p>
+          </div>
+          <div class="modal-footer border-0 justify-content-center pt-0">
+            <button class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+</main>
+
+    <footer>
+        <div class="container py-4">
+        <div class="row text-center text-md-start align-items-center">
+            <div class="col-12 col-md-6">
+            <strong class="text-white">VibeStream</strong> © 2026<br>
+            <small>Proyecto Aplicaciones Web UTL</small>
+            </div>
+            <div class="col-12 col-md-6 text-md-end mt-2 mt-md-0">
+            <small>Desarrollado por:</small> <span class="dev">Belén Guadalupe Sánchez Ibarra</span>
+            </div>
+        </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="JS/main.js"></script>
+</body>
+</html>
