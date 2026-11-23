@@ -26,20 +26,30 @@
                     </svg>
                     <span>VibeStream</span>
                 </a>
-                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
-                    <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav mx-auto"><li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li><li class="nav-item"><a class="nav-link active" href="dashboard.html">Dashboard</a></li><li class="nav-item"><a class="nav-link" href="explorador.html">Explorador</a></li><li class="nav-item"><a class="nav-link" href="playlist.html">Playlist</a></li></ul>
-                        <a href="dashboard.html#perfil" class="d-flex align-items-center gap-2 text-white text-decoration-none"><span class="perfil">Lupis</span>
-                        <div class="slot circle sm avatar" data-label="la foto de perfil">
-                            <img src="img/fotoPerfil.jpg" alt="foto de perfil" onerror="this.remove()">
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menú">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="menu">
+                        <ul class="navbar-nav mx-auto">
+                            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="dashboard.html">Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="explorador.html">Explorador</a></li>
+                            <li class="nav-item"><a class="nav-link" href="playlist.html">Playlist</a></li>
+                        </ul>
+                        <a href="dashboard.html#perfil" class="d-flex align-items-center gap-2 text-white text-decoration-none">
+                        <span id="inputUser" class="text-white me-3 fw-bold"></span>
+                        <div class="slot circle sm avatar" data-label="FotoPerfil">
+                            <img src="img/fotoPerfil.jpg" alt="FotoPerfil" onerror="this.remove()">
                         </div>
                     </div>
                 </a>   
+                <button type="button" id="btnSalir" class="btn btn-outline-light btn-sm m-2">Cerrar sesión</button>
             </div>
         </nav>
     </header>
 <main class="container py-4">
     <section>
-        <h1 class="h3 fw-bold">¡Hola de nuevo, Lupis!</h1>
+        <h1 class="h3 fw-bold">¡Hola de nuevo!</h1>
     </section>
     <section class="my-4">
         <h2 class="h5 fw-bold mb-3">Recientemente reproducido</h2>
@@ -402,6 +412,11 @@
         </div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="JS/main.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            verificarAcceso('Oyente');
+        });
+    </script>
 </body>
 </html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeStream | Explorador Musical</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-white d-flex flex-column min-vh-100">
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-black">
+            <div class="container">
+                <a class="navbar-brand text-success fw-bold" href="index.html">VibeStream</a>
+                <span class="navbar-text text-secondary small">Explorador y Analítica Musical</span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-auto py-5">
+        <div class="row align-items-center justify-content-center g-5">
+            
+            <div class="col-lg-6 text-center text-lg-start">
+                <span class="badge bg-success mb-2">OAuth 2.0 & Spotify Web API</span>
+                <h1 class="display-4 fw-bold">Descubre tu vibra musical</h1>
+                <p class="lead text-secondary">Analiza tus estadísticas de escucha, rompe tu burbuja algorítmica y crea playlists únicas.</p>
+            </div>
+
+            <div class="col-md-8 col-lg-5">
+                <div class="card bg-black text-white border-secondary shadow-lg">
+                    <div class="card-header border-secondary text-center py-3">
+                        <h4 class="mb-0 fw-bold text-success">Iniciar Sesión</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        
+                        <div class="alert alert-dark border-secondary small text-center mb-3">
+                            <strong>Oyente:</strong> <code>jonathan</code> o <code>belen</code> | <strong>Clave:</strong> <code>123</code><br>
+                            <strong>Administrador:</strong> <code>admin</code> | <strong>Clave:</strong> <code>123</code>
+                        </div>
+
+                        <form id="formLogin">
+                            <div class="mb-3">
+                                <label for="inputUser" class="form-label fw-bold">Usuario</label>
+                                <input type="text" id="inputUser" class="form-control bg-dark text-white border-secondary" placeholder="Ej. jonathan o admin" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="inputPass" class="form-label fw-bold">Contraseña</label>
+                                <input type="password" id="inputPass" class="form-control bg-dark text-white border-secondary" placeholder="••••••" required>
+                            </div>
+                            <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill fw-bold">
+                                Conectar con Spotify
+                            </button>
+                            <div id="errorLogin" class="alert alert-danger mt-3 py-2 text-center small d-none">
+                                Usuario o contraseña incorrectos.
+                            </div>
+                        </form>
+
+                        <p class="text-secondary mt-3 mb-0 text-center small">Al conectar, aceptas los términos de uso usando OAuth 2.0</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-black text-center py-4 mt-auto">
+        <div class="container text-secondary">
+            <small>VibeStream © 2026 | Proyecto Aplicaciones Web UTL</small><br>
+            <small class="text-success">Desarrollado por: Belén Guadalupe Sánchez Ibarra</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('formLogin').addEventListener('submit', iniciarSesion);
+    </script>
+</body>
+</html>

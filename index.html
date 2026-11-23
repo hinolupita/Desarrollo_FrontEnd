@@ -36,13 +36,16 @@
                         <li class="nav-item"><a class="nav-link" href="explorador.html">Explorador</a></li>
                         <li class="nav-item"><a class="nav-link" href="playlist.html">Playlist</a></li>
                     </ul>
+                    <div class="d-flex align-items-center gap-2">
                     <a href="dashboard.html#perfil" class="d-flex align-items-center gap-2 text-white text-decoration-none">
-                        <span class="perfil">Lupis</span>
-                        <div class="slot circle sm avatar" data-label="Foto de perfil">
-                            <img src="img/fotoPerfil.jpg" alt="la foto de perfil" onerror="this.remove()">
+                        <span id="inputUser" class="text-white fw-bold"></span>
+                        <div class="slot circle sm avatar" data-label="FotoPerfil">
+                        <img src="img/fotoPerfil.jpg" alt="FotoPerfil" onerror="this.remove()">
                         </div>
+                    </a>
+                    <button type="button" id="btnSalir" class="btn btn-sm btn-danger fw-bold" onclick="cerrarSesion()">Salir</button>
                     </div>
-                </a>
+                </div>
             </div>
         </nav>
     </header>

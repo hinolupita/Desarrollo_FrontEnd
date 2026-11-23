@@ -13,36 +13,37 @@
         <nav class="navbar navbar-expand-md navbar-dark">
         <div class="container">
             <a class="navbar-brand" href="index.html">
-            <svg viewBox="0 0 63 40" width="36" aria-hidden="true" fill="#1db954">
-                <rect x="0" y="14.0" width="4" height="12" rx="2"/>
-                <rect x="7" y="8.0" width="4" height="24" rx="2"/>
-                <rect x="14" y="3.0" width="4" height="34" rx="2"/>
-                <rect x="21" y="10.0" width="4" height="20" rx="2"/>
-                <rect x="28" y="0.0" width="4" height="40" rx="2"/>
-                <rect x="35" y="7.0" width="4" height="26" rx="2"/>
-                <rect x="42" y="12.0" width="4" height="16" rx="2"/>
-                <rect x="49" y="5.0" width="4" height="30" rx="2"/>
-                <rect x="56" y="15.0" width="4" height="10" rx="2"/>
-            </svg>
-            <span>VibeStream</span>
+                <svg viewBox="0 0 63 40" width="36" aria-hidden="true" fill="#1db954">
+                    <rect x="0" y="14.0" width="4" height="12" rx="2"/>
+                    <rect x="7" y="8.0" width="4" height="24" rx="2"/>
+                    <rect x="14" y="3.0" width="4" height="34" rx="2"/>
+                    <rect x="21" y="10.0" width="4" height="20" rx="2"/>
+                    <rect x="28" y="0.0" width="4" height="40" rx="2"/>
+                    <rect x="35" y="7.0" width="4" height="26" rx="2"/>
+                    <rect x="42" y="12.0" width="4" height="16" rx="2"/>
+                    <rect x="49" y="5.0" width="4" height="30" rx="2"/>
+                    <rect x="56" y="15.0" width="4" height="10" rx="2"/>
+                </svg>
+                <span>VibeStream</span>
             </a>
             <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menú">
-            <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="menu">
-            <ul class="navbar-nav mx-auto">
-                <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
-                <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
-                <li class="nav-item"><a class="nav-link active" href="explorador.html">Explorador</a></li>
-                <li class="nav-item"><a class="nav-link" href="playlist.html">Playlist</a></li>
-            </ul>
-            <a href="dashboard.html#perfil" class="d-flex align-items-center gap-2 text-white text-decoration-none">
-                <span class="perfil">Lupis</span>
-                <div class="slot circle sm avatar" data-label="la foto de perfil">
-                <img src="img/fotoPerfil.jpg" alt="Foto de perfil" onerror="this.remove()">
-                </div>
-            </a>
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="explorador.html">Explorador</a></li>
+                    <li class="nav-item"><a class="nav-link" href="playlist.html">Playlist</a></li>
+                </ul>
+                <a href="dashboard.html#perfil" class="d-flex align-items-center gap-2 text-white text-decoration-none">
+                    <span id="inputUser" class="text-white me-3 fw-bold"></span>
+                    <div class="slot circle sm avatar" data-label="FotoPerfil">
+                    <img src="img/fotoPerfil.jpg" alt="Foto de perfil" onerror="this.remove()">
+                    </div>
+                </a>
             </div>
+            <button type="button" id="btnSalir" class="btn btn-outline-light btn-sm m-2">Cerrar sesión</button>
         </div>
         </nav>
     </header>
