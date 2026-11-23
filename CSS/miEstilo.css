@@ -266,3 +266,7 @@ footer .dev {
   color: var(--green);
   font-weight: 600;
 }
+.form-control::placeholder {
+  color: var(--muted);
+  opacity: .7;
+}
