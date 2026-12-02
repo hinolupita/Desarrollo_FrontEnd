@@ -1,15 +1,4 @@
-// =====================================================================
-// VibeStream - lógica de negocio centralizada (frontend)
-//   1. Usuarios, sesión (sessionStorage) y control de acceso por rol
-//   2. Helpers de persistencia (localStorage)
-//   3. Landing, Dashboard, Explorador, Playlist y Panel Admin
-// Nota: es un proyecto solo frontend. Las credenciales y los roles viven
-// en el navegador y la "exportación a Spotify" es una simulación.
-// =====================================================================
-
 // ===== 1. Usuarios y roles =====
-// rol 'Oyente'        -> dashboard.html (y index, explorador, playlist)
-// rol 'Administrador' -> admin.html
 const base = [
     { user: 'jonathan', pass: '123', nombre: 'Jonathan', rol: 'Oyente', url: 'dashboard.html' },
     { user: 'belen', pass: '123', nombre: 'Belén', rol: 'Oyente', url: 'dashboard.html' },
@@ -36,7 +25,6 @@ function iniciarSesion(e) {
     );
 
     if (usuarioAutenticado) {
-        // No guardamos la contraseña en la sesión
         const { pass, ...sesion } = usuarioAutenticado;
         sessionStorage.setItem('sesionActiva', JSON.stringify(sesion));
         window.location.href = sesion.url;
@@ -45,7 +33,7 @@ function iniciarSesion(e) {
     }
 }
 
-// Login: si ya hay sesión activa, lo manda directo a su página según el rol
+// Login
 function redirigirSiHaySesion() {
     const sesion = obtenerSesion();
     if (sesion) {
@@ -53,9 +41,6 @@ function redirigirSiHaySesion() {
     }
 }
 
-// Candado de cada página: rolRequerido = 'Oyente' o 'Administrador'.
-// Devuelve true solo si el acceso es válido (así cada página inicia su lógica
-// únicamente cuando el usuario puede estar ahí).
 function verificarAcceso(rolRequerido) {
     const sesion = obtenerSesion();
 
@@ -69,7 +54,6 @@ function verificarAcceso(rolRequerido) {
         return false;
     }
 
-    // Se guarda el rol que exige la página para revalidar con el botón "Atrás"
     document.body.dataset.rolRequerido = rolRequerido;
 
     const navUser = document.getElementById('nombreUsuarioNav');
@@ -84,9 +68,6 @@ function verificarAcceso(rolRequerido) {
     return true;
 }
 
-// Si el navegador restaura la página desde su caché (botón "Atrás"), el candado
-// no se vuelve a ejecutar; aquí lo revalidamos para no mostrar vistas privadas
-// después de cerrar sesión.
 window.addEventListener('pageshow', (e) => {
     const rol = document.body && document.body.dataset.rolRequerido;
     if (e.persisted && rol) {
@@ -107,7 +88,6 @@ function cerrarSesion() {
     }
 }
 
-// Botones "Cerrar sesión" que no tienen onclick en el HTML
 document.addEventListener('DOMContentLoaded', () => {
     const btnSalir = document.getElementById('btnSalir');
     if (btnSalir && !btnSalir.getAttribute('onclick')) {
@@ -116,8 +96,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ===== 2. Helpers de persistencia (localStorage) =====
-// Lee y parsea un valor; si no existe, está corrupto o localStorage no está
-// disponible, devuelve el valor por defecto (por ejemplo []).
 function leerLS(clave, porDefecto) {
     try {
         const crudo = localStorage.getItem(clave);
@@ -138,13 +116,11 @@ function guardarLS(clave, valor) {
     }
 }
 
-// Cada usuario tiene sus propios datos: vibestream_<tipo>_<usuario>
 function claveUsuario(tipo) {
     const sesion = obtenerSesion();
     return `vibestream_${tipo}_${sesion ? sesion.user : 'anonimo'}`;
 }
 
-// Crea un elemento con clases y texto (textContent evita inyectar HTML)
 function el(etiqueta, clases, texto) {
     const nodo = document.createElement(etiqueta);
     if (clases) nodo.className = clases;
@@ -157,12 +133,11 @@ function normalizar(texto) {
 }
 
 function mostrarAviso(contenedor, tipo, mensaje) {
-    // tipo: success | info | warning | danger
     contenedor.className = `alert alert-${tipo} py-2 small`;
     contenedor.textContent = mensaje;
 }
 
-// ===== 3a. Landing (index.html): pública, cambia según la sesión =====
+// ===== 3a. Landing (index.html): pública =====
 function prepararLanding() {
     const sesion = obtenerSesion();
     const bloqueSesion = document.getElementById('bloqueSesion');
@@ -241,7 +216,7 @@ function iniciarFavoritos() {
     pintar();
 }
 
-// ===== 3c. Catálogo JSON (consumo con fetch) =====
+// ===== 3c. Catálogo JSON =====
 async function cargarCatalogo() {
     const respuesta = await fetch('data/catalogo.json');
     if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
@@ -254,7 +229,7 @@ const ICONOS_TIPO = { artista: '🎤', cancion: '🎵', album: '💿' };
 const ETIQUETA_TIPO = { artista: 'Artista', cancion: 'Canción', album: 'Álbum' };
 const CLASE_GENERO = { 'Rock': 'g-rock', 'Pop': 'g-pop', 'Electrónica': 'g-elec', 'Latino': 'g-latino' };
 
-// ===== 3d. Playlist en localStorage (la usan Explorador y Playlist) =====
+// ===== 3d. Playlist en localStorage (Explorador y Playlist) =====
 const PLAYLIST_INICIAL = [
     { id: 'p01', titulo: 'La Durango', artista: '', album: 'Mala Fama, Buena Vidha', duracion: '4:11', seleccionada: true },
     { id: 'p02', titulo: 'Y Te Vi Con Él', artista: '', album: 'Julián Mercado', duracion: '3:44', seleccionada: true },
@@ -268,7 +243,6 @@ function leerPlaylist() {
     return PLAYLIST_INICIAL.map(p => ({ ...p }));
 }
 
-// Devuelve 'agregada' o 'duplicada'
 function agregarCancionAPlaylist(cancion) {
     const lista = leerPlaylist();
     if (lista.some(p => p.id === cancion.id)) return 'duplicada';
@@ -436,7 +410,7 @@ async function iniciarExplorador() {
     pintar();
 }
 
-// ===== 3f. Playlist: selección, alta/baja y exportación simulada =====
+// ===== 3f. Playlist: exportación =====
 async function iniciarPlaylist() {
     const cuerpo = document.getElementById('cuerpoPlaylist');
     const resumen = document.getElementById('resumenPlaylist');
@@ -499,7 +473,6 @@ async function iniciarPlaylist() {
         resumen.textContent = `${n} de ${lista.length} canciones seleccionadas`;
     };
 
-    // Catálogo para sugerencias y alta de canciones
     try {
         catalogo = (await cargarCatalogo()).filter(c => c.tipo === 'cancion');
         catalogo.forEach((c) => {
@@ -533,7 +506,6 @@ async function iniciarPlaylist() {
         }
     });
 
-    // Exportación simulada: no se envía ninguna petición real a Spotify
     document.getElementById('btnExportar').addEventListener('click', () => {
         const elegidas = lista.filter(p => p.seleccionada);
         if (elegidas.length === 0) {
@@ -555,7 +527,7 @@ async function iniciarPlaylist() {
     pintar();
 }
 
-// ===== 3g. Panel Admin: estado persistente en localStorage =====
+// ===== 3g. Panel Admin =====
 const ADMIN_INICIAL = { limite: 680, errores: 2 };
 
 function leerEstadoAdmin() {
