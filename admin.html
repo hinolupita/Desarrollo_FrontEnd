@@ -7,6 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="CSS/miEstilo.css">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 </head>
 <body>
     <header>
@@ -37,7 +38,7 @@
                     <div class="d-flex align-items-center gap-2">
                         <span id="nombreUsuarioNav" class="text-white fw-bold me-2"></span>
                         <div class="slot circle sm avatar" data-label="FotoPerfil">
-                            <img src="img/fotoPerfil.jpg" alt="FotoPerfil" onerror="this.remove()">
+                            <img loading="lazy" src="img/fotoPerfil.jpg" alt="Foto de perfil del usuario" onerror="this.remove()">
                         </div>
                         <button type="button" id="btnSalir" class="btn btn-outline-light btn-sm m-2">Cerrar sesión</button>
                     </div>
@@ -83,7 +84,10 @@
                 <div class="card tarjeta text-white p-3 h-100">
                     <h2 class="h6" style="color:var(--muted)">Errores HTTP 429 / Tokens Expirados</h2>
                     <p id="contadorErrores" class="h3 text-warning fw-bold mt-2">2 Incidentes</p>
-                    <div><button class="btn btn-outline-light btn-sm" onclick="limpiarErrores()">Limpiar registro</button></div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-light btn-sm" onclick="limpiarErrores()">Limpiar registro</button>
+                        <button class="btn btn-outline-light btn-sm" onclick="restablecerAdmin()">Restablecer demo</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -118,7 +122,7 @@
                                 <td><code>/v1/users/playlists</code></td>
                                 <td><span class="badge bg-warning text-dark">POST</span></td>
                                 <td><span class="badge bg-success">201 Created</span></td>
-                                <td>Exportación de playlist personalizada</td>
+                                <td id="descExportaciones">Exportación de playlist personalizada</td>
                             </tr>
                         </tbody>
                     </table>
@@ -146,22 +150,8 @@
     <script>
         // Candado: Solo deja entrar al rol Administrador
         document.addEventListener('DOMContentLoaded', () => {
-            verificarAcceso('Administrador');
+            if (verificarAcceso('Administrador')) iniciarAdmin();
         });
-
-        function renovarToken() {
-            document.getElementById('textoLimite').textContent = '12 / 1,000 req';
-            document.getElementById('barraLimite').style.width = '5%';
-            document.getElementById('textoAlertaAdmin').textContent = 'Token OAuth 2.0 renovado y contador de Rate Limit reiniciado.';
-            document.getElementById('alertaAdmin').classList.remove('d-none');
-        }
-
-        function limpiarErrores() {
-            document.getElementById('contadorErrores').textContent = '0 Incidentes';
-            document.getElementById('contadorErrores').className = 'h3 text-success fw-bold mt-2';
-            document.getElementById('textoAlertaAdmin').textContent = 'Historial de errores HTTP 429 limpiado correctamente.';
-            document.getElementById('alertaAdmin').classList.remove('d-none');
-        }
     </script>
 </body>
 </html>

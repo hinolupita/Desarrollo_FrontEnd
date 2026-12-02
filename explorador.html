@@ -7,6 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="CSS/miEstilo.css">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 </head>
 <body>
     <header>
@@ -36,60 +37,61 @@
                     <li class="nav-item"><a class="nav-link active" href="explorador.html">Explorador</a></li>
                     <li class="nav-item"><a class="nav-link" href="playlist.html">Playlist</a></li>
                 </ul>
-                <a href="dashboard.html#perfil" class="d-flex align-items-center gap-2 text-white text-decoration-none">
-                    <span id="nombreUsuarioNav" class="text-white me-3 fw-bold"></span>
-                    <div class="slot circle sm avatar" data-label="FotoPerfil">
-                    <img src="img/fotoPerfil.jpg" alt="Foto de perfil" onerror="this.remove()">
+                    <div class="d-flex align-items-center gap-2 mt-2 mt-md-0">
+                        <a href="dashboard.html#perfil" class="d-flex align-items-center gap-2 text-white text-decoration-none">
+                            <span id="nombreUsuarioNav" class="text-white fw-bold"></span>
+                            <div class="slot circle sm avatar" data-label="FotoPerfil">
+                                <img loading="lazy" src="img/fotoPerfil.jpg" alt="Foto de perfil del usuario" onerror="this.remove()">
+                            </div>
+                        </a>
+                        <button type="button" id="btnSalir" class="btn btn-outline-light btn-sm">Cerrar sesión</button>
                     </div>
-                </a>
+                </div>
             </div>
-            <button type="button" id="btnSalir" class="btn btn-outline-light btn-sm m-2">Cerrar sesión</button>
-        </div>
         </nav>
     </header>
     <main class="container py-4">
         <section>
         <h1 class="h3 fw-bold mb-3">Explorador</h1>
-        <div class="input-group mb-3">
-            <input class="form-control rounded-start-pill" type="search" placeholder="¿Qué quieres escuchar?" aria-label="Buscar">
-            <button class="btn btn-spotify">Buscar</button>
-        </div>
-        <div class="d-flex flex-wrap gap-2 mb-4" role="group">
-            <input type="radio" class="btn-check" name="f" id="c0" checked>
+        <form id="formBusqueda" role="search" class="input-group mb-3">
+            <label for="busqueda" class="visually-hidden">Buscar música</label>
+            <input id="busqueda" class="form-control rounded-start-pill" type="search" placeholder="¿Qué quieres escuchar?" autocomplete="off">
+            <button class="btn btn-spotify" type="submit">Buscar</button>
+        </form>
+        <div class="d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Tipo de resultado">
+            <input type="radio" class="btn-check" name="tipo" id="c0" value="todo" checked>
             <label class="btn btn-outline-light btn-sm" for="c0">Todo</label>
-            
-            <input type="radio" class="btn-check" name="f" id="c1">
+
+            <input type="radio" class="btn-check" name="tipo" id="c1" value="artista">
             <label class="btn btn-outline-light btn-sm" for="c1">Artistas</label>
-            
-            <input type="radio" class="btn-check" name="f" id="c2">
+
+            <input type="radio" class="btn-check" name="tipo" id="c2" value="cancion">
             <label class="btn btn-outline-light btn-sm" for="c2">Canciones</label>
-            
-            <input type="radio" class="btn-check" name="f" id="c3">
+
+            <input type="radio" class="btn-check" name="tipo" id="c3" value="album">
             <label class="btn btn-outline-light btn-sm" for="c3">Álbumes</label>
         </div>
-        <h2 class="h5 fw-bold mb-3">Mejores resultados</h2>
-        <div class="row g-3">
+        <h2 class="h5 fw-bold mb-3">Explora por género</h2>
+        <div class="row g-3 mb-4">
             <div class="col-12 col-sm-6 col-lg-3">
-            <div class="card genero g-rock p-3">
-                <h3 class="h6 fw-bold">Rock</h3>
-            </div>
+                <button type="button" class="card genero g-rock p-3 w-100 text-start" data-genero="Rock" aria-pressed="false"><span class="h6 fw-bold mb-0">Rock</span></button>
             </div>
             <div class="col-12 col-sm-6 col-lg-3">
-            <div class="card genero g-pop p-3">
-                <h3 class="h6 fw-bold">Pop</h3>
-            </div>
+                <button type="button" class="card genero g-pop p-3 w-100 text-start" data-genero="Pop" aria-pressed="false"><span class="h6 fw-bold mb-0">Pop</span></button>
             </div>
             <div class="col-12 col-sm-6 col-lg-3">
-            <div class="card genero g-elec p-3">
-                <h3 class="h6 fw-bold">Electrónica</h3>
-            </div>
+                <button type="button" class="card genero g-elec p-3 w-100 text-start" data-genero="Electrónica" aria-pressed="false"><span class="h6 fw-bold mb-0">Electrónica</span></button>
             </div>
             <div class="col-12 col-sm-6 col-lg-3">
-            <div class="card genero g-latino p-3">
-                <h3 class="h6 fw-bold">Latino</h3>
-            </div>
+                <button type="button" class="card genero g-latino p-3 w-100 text-start" data-genero="Latino" aria-pressed="false"><span class="h6 fw-bold mb-0">Latino</span></button>
             </div>
         </div>
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-bold mb-0">Mejores resultados</h2>
+            <span id="contadorResultados" class="small text-secondary" aria-live="polite"></span>
+        </div>
+        <div id="avisoExplorador" class="d-none" role="alert"></div>
+        <div id="resultados" class="row g-3"></div>
         </section>
         <section class="my-5">
             <h2 class="h5 fw-bold mb-3">Fuera de tu burbuja</h2>
@@ -102,7 +104,7 @@
                     <div class="row align-items-center g-3">
                         <div class="col-12 col-md-4">
                         <div class="slot r169 rd" data-label="el banner 1">
-                            <img src="img/banner1.jpg" alt="el banner 1" onerror="this.remove()">
+                            <img loading="lazy" src="img/banner1.jpg" alt="Banner promocional 1 de VibeStream" onerror="this.remove()">
                         </div>
                         </div>
                         <div class="col-12 col-md-8">
@@ -118,7 +120,7 @@
                     <div class="row align-items-center g-3">
                         <div class="col-12 col-md-4">
                         <div class="slot r169 rd" data-label="el banner 2">
-                            <img src="img/banner2.jpg" alt="el banner 2" onerror="this.remove()">
+                            <img loading="lazy" src="img/banner2.jpg" alt="Banner promocional 2 de VibeStream" onerror="this.remove()">
                         </div>
                         </div>
                         <div class="col-12 col-md-8">
@@ -134,7 +136,7 @@
                     <div class="row align-items-center g-3">
                         <div class="col-12 col-md-4">
                         <div class="slot r169 rd" data-label="el banner 3">
-                            <img src="img/banner3.jpg" alt="el banner 3" onerror="this.remove()">
+                            <img loading="lazy" src="img/banner3.jpg" alt="Banner promocional 3 de VibeStream" onerror="this.remove()">
                         </div>
                         </div>
                         <div class="col-12 col-md-8">
@@ -158,7 +160,7 @@
             <div class="row g-4 align-items-center">
                 <div class="col-12 col-md-3">
                 <div class="slot rd" data-label="la portada del álbum">
-                    <img src="img/portada5.jpg" alt="la portada del álbum" onerror="this.remove()">
+                    <img loading="lazy" src="img/portada5.jpg" alt="Portada del álbum VibeStream Special" onerror="this.remove()">
                 </div>
                 </div>
                 
@@ -189,6 +191,38 @@
                 </li>
             </ul>
         </section>
+    <div class="modal fade" id="modalPreescucha" tabindex="-1" aria-labelledby="preTitulo">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-2">
+                <div class="modal-header border-0 align-items-start">
+                    <div>
+                        <span id="preTipo" class="badge text-bg-secondary me-1"></span>
+                        <span id="preGenero" class="badge text-bg-success"></span>
+                        <h2 class="modal-title h5 fw-bold mt-2" id="preTitulo"></h2>
+                        <p id="preArtista" class="small text-secondary mb-0"></p>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-secondary mb-2">Vista de pre-escucha (simulada, 30 s)</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <button id="preReproducir" type="button" class="btn btn-spotify btn-play rounded-circle" aria-label="Reproducir muestra">▶</button>
+                        <div class="flex-grow-1">
+                            <div class="progress" style="height:6px" role="progressbar" aria-label="Progreso de la muestra">
+                                <div id="preBarra" class="progress-bar" style="width:0%;background:var(--green)"></div>
+                            </div>
+                            <small id="preDuracion" class="text-secondary"></small>
+                        </div>
+                    </div>
+                    <p id="preMensaje" class="small mt-2 mb-0 d-none"></p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button id="preAgregar" type="button" class="btn btn-outline-light btn-sm">Agregar a mi playlist</button>
+                    <button type="button" class="btn btn-spotify btn-sm" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
     </main>
 
     <footer>
@@ -209,7 +243,7 @@
     <script src="JS/main.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            verificarAcceso('Oyente');
+            if (verificarAcceso('Oyente')) iniciarExplorador();
         });
     </script>
 </body>

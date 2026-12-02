@@ -7,6 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="CSS/miEstilo.css">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 </head>
 <body>
     <header>
@@ -36,14 +37,16 @@
                             <li class="nav-item"><a class="nav-link" href="explorador.html">Explorador</a></li>
                             <li class="nav-item"><a class="nav-link" href="playlist.html">Playlist</a></li>
                         </ul>
+                    <div class="d-flex align-items-center gap-2 mt-2 mt-md-0">
                         <a href="dashboard.html#perfil" class="d-flex align-items-center gap-2 text-white text-decoration-none">
-                        <span id="nombreUsuarioNav" class="text-white me-3 fw-bold"></span>
-                        <div class="slot circle sm avatar" data-label="FotoPerfil">
-                            <img src="img/fotoPerfil.jpg" alt="FotoPerfil" onerror="this.remove()">
-                        </div>
+                            <span id="nombreUsuarioNav" class="text-white fw-bold"></span>
+                            <div class="slot circle sm avatar" data-label="FotoPerfil">
+                                <img loading="lazy" src="img/fotoPerfil.jpg" alt="Foto de perfil del usuario" onerror="this.remove()">
+                            </div>
+                        </a>
+                        <button type="button" id="btnSalir" class="btn btn-outline-light btn-sm">Cerrar sesión</button>
                     </div>
-                </a>   
-                <button type="button" id="btnSalir" class="btn btn-outline-light btn-sm m-2">Cerrar sesión</button>
+                </div>
             </div>
         </nav>
     </header>
@@ -57,7 +60,7 @@
             <div class="col-12 col-sm-6 col-lg-4">
                 <div class="card tarjeta p-3">
                     <div class="slot r169 rd mb-3" data-label="la portada de Mix Diario 1">
-                        <img src="img/mix1.jpg" alt="la portada de Mix Diario 1" onerror="this.remove()">
+                        <img loading="lazy" src="img/mix1.jpg" alt="la portada de Mix Diario 1" onerror="this.remove()">
                     </div>
                     <h3 class="card-title text-center mb-0">Mix Diario 1</h3>
                 </div>
@@ -65,7 +68,7 @@
             <div class="col-12 col-sm-6 col-lg-4">
                 <div class="card tarjeta p-3">
                     <div class="slot r169 rd mb-3" data-label="la portada de Top Global">
-                        <img src="img/mix2.jpg" alt="la portada de Top Global" onerror="this.remove()">
+                        <img loading="lazy" src="img/mix2.jpg" alt="la portada de Top Global" onerror="this.remove()">
                     </div>
                     <h3 class="card-title text-center mb-0">Top Global</h3>
                 </div>
@@ -73,7 +76,7 @@
             <div class="col-12 col-sm-6 col-lg-4">
                 <div class="card tarjeta p-3">
                     <div class="slot r169 rd mb-3" data-label="la portada de Éxitos Rock">
-                        <img src="img/mix3.jpg" alt="la portada de Éxitos Rock" onerror="this.remove()">
+                        <img loading="lazy" src="img/mix3.jpg" alt="la portada de Éxitos Rock" onerror="this.remove()">
                     </div>
                     <h3 class="card-title text-center mb-0">Éxitos Rock</h3>
                 </div>
@@ -84,7 +87,7 @@
         <div class="card tarjeta p-4 text-center">
             <div class="mx-auto mb-3">
                 <div class="slot circle lg avatar" data-label="la foto de perfil">
-                    <img src="img/fotoPerfil.jpg" alt="la foto de perfil" onerror="this.remove()">
+                    <img loading="lazy" src="img/fotoPerfil.jpg" alt="Foto de perfil del usuario" onerror="this.remove()">
                 </div>
             </div>
             <h2 class="h4 fw-bold">Usuario de Spotify</h2>
@@ -95,7 +98,14 @@
         </div>
     </section>
     <section class="my-4">
-        <h2 class="h5 fw-bold mb-3">Tus artistas más escuchados</h2>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <h2 class="h5 fw-bold mb-0">Tus artistas más escuchados</h2>
+            <div class="d-flex align-items-center gap-2">
+                <span id="contadorFavoritos" class="small text-secondary" aria-live="polite"></span>
+                <button id="btnResaltar" type="button" class="btn btn-outline-light btn-sm">✨ Resaltar tarjetas</button>
+            </div>
+        </div>
+        <p class="small text-secondary">Haz clic en un artista para marcarlo como favorito; se guarda en este navegador.</p>
         <ul class="nav nav-pills mb-3">
             <li class="nav-item">
             <button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-corto">Corto plazo</button>
@@ -111,38 +121,38 @@
         <div class="tab-pane fade" id="p-corto">
             <div class="row g-3">
                 <div class="col-6 col-md-3">
-                    <div class="card tarjeta p-3 text-center">
+                    <div class="card tarjeta tarjeta-artista p-3 text-center">
                         <div class="mx-auto mb-2">
                             <div class="slot circle lg" data-label="la foto del artista 1">
-                                <img src="img/artista1.jpg" alt="la foto del artista 1" onerror="this.remove()">
+                                <img loading="lazy" src="img/artista1.jpg" alt="Foto de Eslabón Armado" onerror="this.remove()">
                             </div>
                         </div>
                         <h3 class="card-title mb-0">#1 Eslabón Armado</h3>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
-                    <div class="card tarjeta p-3 text-center">
+                    <div class="card tarjeta tarjeta-artista p-3 text-center">
                         <div class="mx-auto mb-2">
                             <div class="slot circle lg" data-label="la foto del artista 2">
-                                <img src="img/artista2.jpg" alt="la foto del artista 2" onerror="this.remove()">
+                                <img loading="lazy" src="img/artista2.jpg" alt="Foto de El Cuarteto de Nos" onerror="this.remove()">
                             </div>
                         </div>
                         <h3 class="card-title mb-0">#2 El Cuarteto de Nos</h3>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
-                    <div class="card tarjeta p-3 text-center">
+                    <div class="card tarjeta tarjeta-artista p-3 text-center">
                         <div class="mx-auto mb-2">
                             <div class="slot circle lg" data-label="la foto del artista 3">
-                                <img src="img/artista3.jpg" alt="la foto del artista 3" onerror="this.remove()">
+                                <img loading="lazy" src="img/artista3.jpg" alt="Foto de Arctic Monkeys" onerror="this.remove()">
                             </div>
                         </div>
                         <h3 class="card-title mb-0">#3 Arctic Monkeys</h3>
                     </div></div><div class="col-6 col-md-3">
-                        <div class="card tarjeta p-3 text-center">
+                        <div class="card tarjeta tarjeta-artista p-3 text-center">
                             <div class="mx-auto mb-2">
                                 <div class="slot circle lg" data-label="la foto del artista 4">
-                                    <img src="img/artista4.jpg" alt="la foto del artista 4" onerror="this.remove()">
+                                    <img loading="lazy" src="img/artista4.jpg" alt="Foto de Mon Laferte" onerror="this.remove()">
                                 </div>
                             </div>
                             <h3 class="card-title mb-0">#4 Mon Laferte</h3>
@@ -153,40 +163,40 @@
             <div class="tab-pane fade" id="p-medio">
                 <div class="row g-3">
                     <div class="col-6 col-md-3">
-                        <div class="card tarjeta p-3 text-center">
+                        <div class="card tarjeta tarjeta-artista p-3 text-center">
                             <div class="mx-auto mb-2">
                                 <div class="slot circle lg" data-label="la foto del artista 1">
-                                    <img src="img/artista1.jpg" alt="la foto del artista 1" onerror="this.remove()">
+                                    <img loading="lazy" src="img/artista1.jpg" alt="Foto de Eslabón Armado" onerror="this.remove()">
                                 </div>
                             </div>
                             <h3 class="card-title mb-0">#1 Eslabón Armado</h3>
                         </div>
                     </div>
                     <div class="col-6 col-md-3">
-                        <div class="card tarjeta p-3 text-center">
+                        <div class="card tarjeta tarjeta-artista p-3 text-center">
                             <div class="mx-auto mb-2">
                                 <div class="slot circle lg" data-label="la foto del artista 2">
-                                    <img src="img/artista5.jpg" alt="la foto del artista 2" onerror="this.remove()">
+                                    <img loading="lazy" src="img/artista5.jpg" alt="Foto de Banda MS" onerror="this.remove()">
                                 </div>
                             </div>
                             <h3 class="card-title mb-0">#2 Banda MS</h3>
                         </div>
                     </div>
                     <div class="col-6 col-md-3">
-                        <div class="card tarjeta p-3 text-center">
+                        <div class="card tarjeta tarjeta-artista p-3 text-center">
                             <div class="mx-auto mb-2">
                                 <div class="slot circle lg" data-label="la foto del artista 3">
-                                    <img src="img/artista3.jpg" alt="la foto del artista 3" onerror="this.remove()">
+                                    <img loading="lazy" src="img/artista3.jpg" alt="Foto de Arctic Monkeys" onerror="this.remove()">
                                 </div>
                             </div>
                             <h3 class="card-title mb-0">#3 Arctic Monkeys</h3>
                         </div>
                     </div>
                     <div class="col-6 col-md-3">
-                        <div class="card tarjeta p-3 text-center">
+                        <div class="card tarjeta tarjeta-artista p-3 text-center">
                             <div class="mx-auto mb-2">
                                 <div class="slot circle lg" data-label="la foto del artista 4">
-                                    <img src="img/artista4.jpg" alt="la foto del artista 4" onerror="this.remove()">
+                                    <img loading="lazy" src="img/artista4.jpg" alt="Foto de Mon Laferte" onerror="this.remove()">
                                 </div>
                             </div>
                             <h3 class="card-title mb-0">#4 Mon Laferte</h3>
@@ -197,38 +207,38 @@
             <div class="tab-pane fade show active" id="p-largo">
                 <div class="row g-3">
                     <div class="col-6 col-md-3">
-                        <div class="card tarjeta p-3 text-center">
+                        <div class="card tarjeta tarjeta-artista p-3 text-center">
                             <div class="mx-auto mb-2">
                                 <div class="slot circle lg" data-label="la foto del artista 1">
-                                    <img src="img/artista1.jpg" alt="la foto del artista 1" onerror="this.remove()">
+                                    <img loading="lazy" src="img/artista1.jpg" alt="Foto de Eslabón Armado" onerror="this.remove()">
                                 </div>
                             </div>
                             <h3 class="card-title mb-0">#1 Eslabón Armado</h3>
                         </div></div><div class="col-6 col-md-3">
-                            <div class="card tarjeta p-3 text-center">
+                            <div class="card tarjeta tarjeta-artista p-3 text-center">
                                 <div class="mx-auto mb-2">
                                     <div class="slot circle lg" data-label="la foto del artista 2">
-                                        <img src="img/artista2.jpg" alt="la foto del artista 2" onerror="this.remove()">
+                                        <img loading="lazy" src="img/artista2.jpg" alt="Foto de El Cuarteto de Nos" onerror="this.remove()">
                                     </div>
                                 </div>
                                 <h3 class="card-title mb-0">#2 El Cuarteto de Nos</h3>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
-                            <div class="card tarjeta p-3 text-center">
+                            <div class="card tarjeta tarjeta-artista p-3 text-center">
                                 <div class="mx-auto mb-2">
                                     <div class="slot circle lg" data-label="la foto del artista 3">
-                                        <img src="img/artista3.jpg" alt="la foto del artista 3" onerror="this.remove()">
+                                        <img loading="lazy" src="img/artista3.jpg" alt="Foto de Arctic Monkeys" onerror="this.remove()">
                                     </div>
                                 </div>
                                 <h3 class="card-title mb-0">#3 Arctic Monkeys</h3>
                             </div>
                         </div>
                         <div class="col-6 col-md-3">
-                            <div class="card tarjeta p-3 text-center">
+                            <div class="card tarjeta tarjeta-artista p-3 text-center">
                                 <div class="mx-auto mb-2">
                                     <div class="slot circle lg" data-label="la foto del artista 4">
-                                        <img src="img/artista6.jpg" alt="la foto del artista 4" onerror="this.remove()">
+                                        <img loading="lazy" src="img/artista6.jpg" alt="Foto de Dharius" onerror="this.remove()">
                                     </div>
                                 </div>
                                 <h3 class="card-title mb-0">#4 Dharius</h3>
@@ -236,6 +246,7 @@
                         </div>
                     </div>
                 </div>
+            </div>
             </section>
             <section class="my-4">
                 <h2 class="h5 fw-bold mb-3">Novedades de tus artistas</h2>
@@ -247,7 +258,7 @@
                         <div class="row align-items-center g-3">
                             <div class="col-12 col-md-4">
                             <div class="slot r169 rd" data-label="el banner 1">
-                                <img src="img/banner1.jpg" alt="el banner 1" onerror="this.remove()">
+                                <img loading="lazy" src="img/banner1.jpg" alt="Banner promocional 1 de VibeStream" onerror="this.remove()">
                             </div>
                             </div>
                             <div class="col-12 col-md-8">
@@ -262,7 +273,7 @@
                         <div class="row align-items-center g-3">
                             <div class="col-12 col-md-4">
                             <div class="slot r169 rd" data-label="el banner 2">
-                                <img src="img/banner2.jpg" alt="el banner 2" onerror="this.remove()">
+                                <img loading="lazy" src="img/banner2.jpg" alt="Banner promocional 2 de VibeStream" onerror="this.remove()">
                             </div>
                             </div>
                             <div class="col-12 col-md-8">
@@ -277,12 +288,12 @@
                                 <div class="row align-items-center g-3">
                                     <div class="col-12 col-md-4">
                                         <div class="slot r169 rd" data-label="el banner 3">
-                                            <img src="img/banner3.jpg" alt="el banner 3" onerror="this.remove()">
+                                            <img loading="lazy" src="img/banner3.jpg" alt="Banner promocional 3 de VibeStream" onerror="this.remove()">
                                         </div>
                                         </div>
                                         <div class="col-12 col-md-8">
                                         <h3 class="h5 fw-bold">Tu canción del mes</h3>
-                                        <p class="mb-0 text-secondary">Aquí irá la canción que más repetiste.</>
+                                        <p class="mb-0 text-secondary">Aquí irá la canción que más repetiste.</p>
                                     </div>
                                 </div>
                             </div>
@@ -317,7 +328,7 @@
                         <td>
                             <div class="d-flex align-items-center gap-3">
                             <div class="slot rd sm flex-shrink-0" data-label="la portada de la canción 1">
-                                <img src="img/portada1.jpg" alt="la portada de la canción 1" onerror="this.remove()">
+                                <img loading="lazy" src="img/portada1.jpg" alt="Portada de Me Decepcionaste (DannyLux)" onerror="this.remove()">
                             </div>
                             <div>
                                 <div class="fw-semibold">Me Decepcionaste (DannyLux)</div>
@@ -334,7 +345,7 @@
                         <td>
                             <div class="d-flex align-items-center gap-3">
                             <div class="slot rd sm flex-shrink-0" data-label="la portada de la canción 2">
-                                <img src="img/portada2.jpg" alt="la portada de la canción 2" onerror="this.remove()">
+                                <img loading="lazy" src="img/portada2.jpg" alt="Portada de 505" onerror="this.remove()">
                             </div>
                             <div>
                                 <div class="fw-semibold">505</div>
@@ -350,7 +361,7 @@
                         <td>
                             <div class="d-flex align-items-center gap-3">
                             <div class="slot rd sm flex-shrink-0" data-label="la portada de la canción 3">
-                                <img src="img/portada3.jpg" alt="la portada de la canción 3" onerror="this.remove()">
+                                <img loading="lazy" src="img/portada3.jpg" alt="Portada de Nada me da satisfacción" onerror="this.remove()">
                             </div>
                             <div>
                                 <div class="fw-semibold">Nada me da satisfacción</div>
@@ -366,7 +377,7 @@
                         <td>
                             <div class="d-flex align-items-center gap-3">
                             <div class="slot rd sm flex-shrink-0" data-label="la portada de la canción 4">
-                                <img src="img/portada4.jpg" alt="la portada de la canción 4" onerror="this.remove()">
+                                <img loading="lazy" src="img/portada4.jpg" alt="Portada de Amor Completo" onerror="this.remove()">
                             </div>
                             <div>
                                 <div class="fw-semibold">Amor Completo</div>
@@ -382,7 +393,7 @@
                         <td>
                             <div class="d-flex align-items-center gap-3">
                             <div class="slot rd sm flex-shrink-0" data-label="la portada de la canción 5">
-                                <img src="img/portada5.jpg" alt="la portada de la canción 5" onerror="this.remove()">
+                                <img loading="lazy" src="img/portada5.jpg" alt="Portada de Me Gusta Tu Vieja" onerror="this.remove()">
                             </div>
                             <div>
                                 <div class="fw-semibold">Me Gusta Tu Vieja</div>
@@ -415,7 +426,7 @@
     <script src="JS/main.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            verificarAcceso('Oyente');
+            if (verificarAcceso('Oyente')) iniciarFavoritos();
         });
     </script>
 </body>

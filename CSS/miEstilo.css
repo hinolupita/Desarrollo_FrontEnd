@@ -177,10 +177,10 @@ main{
   color: #fff;
 }
 
-.g-rock { background: #e13300; }
+.g-rock { background: #d12f00; }
 .g-pop { background: #7358ff; }
 .g-elec { background: #1e3264; }
-.g-latino { background: #e8115b; }
+.g-latino { background: #d90f54; }
 
 .form-control,
 .form-control:focus {
@@ -269,4 +269,38 @@ footer .dev {
 .form-control::placeholder {
   color: var(--muted);
   opacity: .7;
+}
+
+/* ===== Explorador: géneros como filtros ===== */
+.genero {
+  cursor: pointer;
+  text-align: left;
+}
+
+.genero:focus-visible,
+.genero[aria-pressed="true"] {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ===== Dashboard: artistas favoritos ===== */
+.tarjeta-artista {
+  cursor: pointer;
+  position: relative;
+}
+
+.tarjeta-artista.resaltado {
+  box-shadow: 0 0 0 2px var(--green-h), 0 0 18px rgba(30, 215, 96, .35);
+}
+
+.tarjeta-artista.favorito {
+  outline: 2px solid var(--green);
+}
+
+.tarjeta-artista.favorito::after {
+  content: "★";
+  position: absolute;
+  top: .4rem;
+  right: .7rem;
+  color: var(--green);
 }
